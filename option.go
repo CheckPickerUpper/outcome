@@ -78,6 +78,12 @@ func OrElseOption[T any](option Option[T], otherwise func() Option[T]) Option[T]
 	return FoldOption(option, Some[T], otherwise)
 }
 
+// OptionOr is the value of Some, and otherwise what otherwise gives, which is
+// called only for None.
+func OptionOr[T any](option Option[T], otherwise func() T) T {
+	return FoldOption(option, func(value T) T { return value }, otherwise)
+}
+
 // EqualOption is true when both Options are None, or both are Some holding
 // equal values.
 func EqualOption[T comparable](option, other Option[T]) bool {

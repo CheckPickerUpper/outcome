@@ -93,7 +93,7 @@ type request struct {
 | an unset Either, or a type declared outside the package that embeds Either | `onUnset()` |
 | an unset Option | `onNone()` |
 
-An unset Result never reads as a success, and an unset Either reads as neither side. No type has a `Get`, `MustGet` or unwrap method: a value comes out only through `Fold`, `FoldEither`, `FoldOption`, `ForEach` or `ForEachOption`, or as JSON through a `jsonoption.Field`'s `MarshalJSON`, so every caller handles every arm.
+An unset Result never reads as a success, and an unset Either reads as neither side. No type has a `Get`, `MustGet` or unwrap method: a value comes out only through `Fold`, `FoldEither`, `FoldOption`, `OptionOr`, `ForEach` or `ForEachOption`, or as JSON through a `jsonoption.Field`'s `MarshalJSON`, so every caller handles every arm.
 
 ## Compared with samber/mo and IBM/fp-go
 
