@@ -72,6 +72,12 @@ func ForEachOption[T any](option Option[T], action func(T)) {
 		})
 }
 
+// OrElseOption is option when it is Some, and otherwise what otherwise
+// gives, which is called only for None.
+func OrElseOption[T any](option Option[T], otherwise func() Option[T]) Option[T] {
+	return FoldOption(option, Some[T], otherwise)
+}
+
 // EqualOption is true when both Options are None, or both are Some holding
 // equal values.
 func EqualOption[T comparable](option, other Option[T]) bool {
