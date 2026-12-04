@@ -73,7 +73,7 @@ func greeting(names map[string]string, id string) string {
 
 ## JSON
 
-A JSON struct member that may be absent is a `jsonoption.Field[T]`, which encodes absent as `null`. Convert it with `jsonoption.Option(field)` after decoding.
+A JSON struct member that may be absent is a `jsonoption.Field[T]`, which encodes absent as `null`. Convert it with `jsonoption.Option(field)` after decoding. encoding/json/v2 reads and writes a Field's value with the options of its own call, such as `json.RejectUnknownMembers(true)`, through the Field's `UnmarshalJSONFrom` and `MarshalJSONTo`.
 
 ```go
 import "github.com/CheckPickerUpper/outcome/jsonoption"
@@ -93,7 +93,7 @@ type request struct {
 | an unset Either, or a type declared outside the package that embeds Either | `onUnset()` |
 | an unset Option | `onNone()` |
 
-An unset Result never reads as a success, and an unset Either reads as neither side. No type has a `Get`, `MustGet` or unwrap method: a value comes out only through `Fold`, `FoldEither`, `FoldOption`, `OptionOr`, `ForEach` or `ForEachOption`, or as JSON through a `jsonoption.Field`'s `MarshalJSON`, so every caller handles every arm.
+An unset Result never reads as a success, and an unset Either reads as neither side. No type has a `Get`, `MustGet` or unwrap method: a value comes out only through `Fold`, `FoldEither`, `FoldOption`, `OptionOr`, `ForEach` or `ForEachOption`, or as JSON through a `jsonoption.Field`'s `MarshalJSONTo` or `MarshalJSON`, so every caller handles every arm.
 
 ## Compared with samber/mo and IBM/fp-go
 
